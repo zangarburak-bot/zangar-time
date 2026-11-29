@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d1b"><meta name="description" content="ZANGAR TIME — ساعة زانجار بين تركيا واليمن">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ZANGAR TIME | ساعة زانجار</title>
+<style>
+:root{--bg:#070b17;--panel:#11182b;--panel2:#161f35;--red:#e63946;--gold:#e8bd68;--blue:#65baff;--txt:#f7f2e9;--muted:#9daac1;--line:#293651}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#382039 0%,#11172a 40%,var(--bg) 72%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:18px 14px 36px}
+main{max-width:560px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 20px}.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}.sub{font-size:11px;color:var(--muted);letter-spacing:1px}
+.hero{border:1px solid #4a2b3d;border-radius:26px;padding:20px 16px;background:linear-gradient(150deg,#1b1b2eaa,#0d1324ee);box-shadow:0 18px 55px #0008,inset 0 1px #ffffff10;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#e6394612;filter:blur(15px);top:-100px;left:-70px}
+.head{display:flex;align-items:center;justify-content:space-between;position:relative}.city{font-size:13px;color:var(--muted)}h1{margin:4px 0 0;font-size:25px}.flag{font-size:32px;filter:drop-shadow(0 3px 8px #0007)}
+.digital{font-size:clamp(44px,13vw,68px);font-weight:750;letter-spacing:-2px;text-align:center;direction:ltr;margin:18px 0 0;font-variant-numeric:tabular-nums}.seconds{font-size:.35em;color:var(--gold);letter-spacing:0;vertical-align:top;margin-left:5px}
+.date{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}
+.clock{width:220px;max-width:70vw;aspect-ratio:1;margin:0 auto 12px;border-radius:50%;border:5px solid #392b3c;background:radial-gradient(circle at center,#1c2438 0 58%,#0b1020 59%);box-shadow:0 0 0 2px #e6394633,0 0 32px #e6394624,inset 0 0 25px #0009;position:relative}
+.clock:before{content:"";position:absolute;inset:9px;border:1px solid #e8bd6844;border-radius:50%}
+.tick{position:absolute;inset:0;text-align:center;font-size:17px;font-weight:700;color:#f3d8a1;padding-top:10px}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:8px;transform:translateX(-50%) rotate(0deg);z-index:3}
+.hour{height:26%;width:5px;background:var(--txt)}.minute{height:36%;width:3px;background:var(--gold)}.second{height:39%;width:1.5px;background:var(--red)}
+.pin{position:absolute;width:11px;height:11px;background:var(--red);border:2px solid #ffe1b4;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5}
+.tagline{text-align:center;font-size:12px;color:var(--gold);letter-spacing:1px;margin:8px 0 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:15px 12px;box-shadow:0 8px 22px #0003;min-width:0}.tile.tr{border-color:#77333e}.tile.ye{border-color:#315d79}.tiletop{display:flex;align-items:center;justify-content:space-between;gap:5px}.tiletop strong{font-size:15px}.tiletop small{font-size:11px;color:var(--muted)}.tiletime{font-size:clamp(24px,7vw,34px);font-weight:750;direction:ltr;text-align:center;margin:12px 0 4px;font-variant-numeric:tabular-nums}.diff{text-align:center;font-size:11px;color:var(--muted)}
+.controls{background:#0e1526;border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:14px}.controlrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}.controlrow label{font-size:13px}.select,button,input[type=time]{font:inherit;color:var(--txt);background:#1b263d;border:1px solid #3a4965;border-radius:12px;padding:9px 11px}button{cursor:pointer}button.primary{background:linear-gradient(135deg,#a82d3c,#e24a50);border:0;font-weight:700;padding:11px 14px}button:active{transform:scale(.98)}.alarm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.alarm input{min-width:120px}.note{text-align:center;color:#71809a;font-size:10px;margin-top:18px}
+body.gold{--red:#c58b32;--gold:#ffe09a;--panel2:#292316}body.blue{--red:#4c9ce8;--gold:#a8d8ff;--panel2:#13263a}
+@media(min-width:480px){.clock{width:245px}.compare{gap:14px}.tile{padding:18px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="brand">ZANGAR <span>TIME</span></div><div class="sub">TÜRKİYE × YEMEN</div></div><div class="flag">🇹🇷</div></header>
+<section class="hero">
+<div class="head"><div><div class="city">تركيا · إسطنبول</div><h1>ساعة زانجار</h1></div><div class="flag">☾★</div></div>
+<div class="digital" id="trDigital">--:--<span class="seconds">--</span></div><div class="date" id="trDate">...</div>
+<div class="clock" id="clock">
+<div class="tick" style="transform:rotate(0deg)"> <span style="display:inline-block;transform:rotate(0deg)">12</span></div>
+<div class="tick" style="transform:rotate(30deg)"><span style="display:inline-block;transform:rotate(-30deg)">1</span></div>
+<div class="tick" style="transform:rotate(60deg)"><span style="display:inline-block;transform:rotate(-60deg)">2</span></div>
+<div class="tick" style="transform:rotate(90deg)"><span style="display:inline-block;transform:rotate(-90deg)">3</span></div>
+<div class="tick" style="transform:rotate(120deg)"><span style="display:inline-block;transform:rotate(-120deg)">4</span></div>
+<div class="tick" style="transform:rotate(150deg)"><span style="display:inline-block;transform:rotate(-150deg)">5</span></div>
+<div class="tick" style="transform:rotate(180deg)"><span style="display:inline-block;transform:rotate(-180deg)">6</span></div>
+<div class="tick" style="transform:rotate(210deg)"><span style="display:inline-block;transform:rotate(-210deg)">7</span></div>
+<div class="tick" style="transform:rotate(240deg)"><span style="display:inline-block;transform:rotate(-240deg)">8</span></div>
+<div class="tick" style="transform:rotate(270deg)"><span style="display:inline-block;transform:rotate(-270deg)">9</span></div>
+<div class="tick" style="transform:rotate(300deg)"><span style="display:inline-block;transform:rotate(-300deg)">10</span></div>
+<div class="tick" style="transform:rotate(330deg)"><span style="display:inline-block;transform:rotate(-330deg)">11</span></div>
+<div class="hand hour" id="hh"></div><div class="hand minute" id="mh"></div><div class="hand second" id="sh"></div><div class="pin"></div>
+</div><div class="tagline">İstanbul'dan Yemen'e · الوقت يجمعنا</div>
+</section>
+<section class="compare">
+<div class="tile tr"><div class="tiletop"><strong>🇹🇷 تركيا</strong><small>İstanbul</small></div><div class="tiletime" id="trTile">--:--</div><div class="diff">UTC+3 · توقيت تركيا</div></div>
+<div class="tile ye"><div class="tiletop"><strong>🇾🇪 اليمن</strong><small>عدن</small></div><div class="tiletime" id="yeTile">--:--</div><div class="diff" id="diff">UTC+3 · نفس التوقيت</div></div>
+</section>
+<section class="controls">
+<div class="controlrow"><label for="theme">لون الساعة</label><select id="theme" class="select"><option value="red">أحمر تركي × ذهبي</option><option value="gold">ذهبي فاخر</option><option value="blue">أزرق البوسفور</option></select></div>
+<div class="controlrow"><label for="format">عرض الوقت</label><select id="format" class="select"><option value="24">24 ساعة</option><option value="12">12 ساعة</option></select></div>
+<div class="controlrow"><label>منبّه (يعمل والصفحة مفتوحة)</label><div class="alarm"><input id="alarmTime" type="time"><button class="primary" id="setAlarm">ضبط</button></div></div>
+<div class="controlrow"><label id="alarmStatus">المنبّه غير مضبوط</label><button id="cancelAlarm">إلغاء</button></div>
+</section>
+<div class="note">ZANGAR TIME · إصدار تجريبي 1.0 · ساعة تركيا واليمن</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let format24=true,alarm=null,alarmFired="";
+function parts(zone){return new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{})}
+function display(zone){return new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hour12:!format24}).format(new Date())}
+function dateText(zone){return new Intl.DateTimeFormat("ar",{timeZone:zone,weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date())}
+function tick(){let p=parts("Europe/Istanbul"),h=+p.hour,m=+p.minute,s=+p.second;
+$("trDigital").innerHTML=display("Europe/Istanbul")+`<span class="seconds">${p.second}</span>`;
+$("trDate").textContent=dateText("Europe/Istanbul");
+$("trTile").textContent=display("Europe/Istanbul");$("yeTile").textContent=display("Asia/Aden");
+$("hh").style.transform=`translateX(-50%) rotate(${(h%12)*30+m*.5}deg)`;
+$("mh").style.transform=`translateX(-50%) rotate(${m*6+s*.1}deg)`;
+$("sh").style.transform=`translateX(-50%) rotate(${s*6}deg)`;
+if(alarm && `${p.hour}:${p.minute}`===alarm && alarmFired!==`${p.hour}:${p.minute}-${new Date().toDateString()}`){alarmFired=`${p.hour}:${p.minute}-${new Date().toDateString()}`;ring()}
+}
+function ring(){let ctx;try{ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=880;g.gain.value=.16;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(()=>{o.stop();ctx.close()},1800);$("alarmStatus").textContent="حان وقت المنبّه!";}catch(e){$("alarmStatus").textContent="حان وقت المنبّه!";}}
+$("theme").onchange=e=>{document.body.className=e.target.value==="red"?"":e.target.value};
+$("format").onchange=e=>{format24=e.target.value==="24";tick()};
+$("setAlarm").onclick=()=>{alarm=$("alarmTime").value;if(!alarm){$("alarmStatus").textContent="اختر وقت المنبّه أولًا";return}$("alarmStatus").textContent="المنبّه مضبوط على "+alarm};
+$("cancelAlarm").onclick=()=>{alarm=null;$("alarmStatus").textContent="المنبّه غير مضبوط"};
+tick();setInterval(tick,1000);
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
